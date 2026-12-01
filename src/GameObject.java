@@ -1,3 +1,6 @@
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+
 public abstract class GameObject {
     protected int x;
     protected int y;
@@ -11,6 +14,15 @@ public abstract class GameObject {
         this.width = width;
         this.height = height;
     }
+    // Abstract methods to be implemented by subclasses
+    public abstract void update(double deltaTime);
+    public abstract void render(Graphics2D g2d);
+
+    //cretate hitbox for object
+    public Rectangle getBounds(){
+        return new Rectangle(x, y, width, height);
+    }
+
     // Getters and setters for position and size
     public int getX() {
         return x;
@@ -37,9 +49,12 @@ public abstract class GameObject {
         this.height = height;
     }
 
+    //check object is alive or not
     public boolean isActive() {
         return active;
     }
+
+    // Mark the object as inactive (destroy it)
     public void destroy() {
         this.active = false;
     }
