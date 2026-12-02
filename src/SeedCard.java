@@ -71,7 +71,10 @@ public class SeedCard {
         g.drawString(plantType, x + 12, y + 25);
 
         g.setFont(new Font("Arial", Font.PLAIN, 15));
-        g.drawString("Sun: " + cost, x + 12, y + 52);
+        HudOverlay.drawSunIcon(g, x + 22, y + 47, 6);
+
+        g.setColor(new Color(45, 70, 35));
+        g.drawString(String.valueOf(cost), x + 40, y + 52);
 
         if (!isAvailable(sun)) {
             g.setColor(new Color(0, 0, 0, 100));
