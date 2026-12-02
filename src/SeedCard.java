@@ -1,0 +1,125 @@
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+
+public class SeedCard {
+
+    private final String plantType;
+    private final int cost;
+    private final double cooldown;
+    private final Rectangle bounds;
+
+    private double remainingCooldown;
+    private boolean selected;
+
+    public SeedCard(String plantType, int cost,
+                    double cooldown, int x, int y) {
+        this.plantType = plantType;
+        this.cost = cost;
+        this.cooldown = cooldown;
+        this.bounds = new Rectangle(x, y, 200, 75);
+    }
+
+    public String getPlantType() {
+        return plantType;
+    }
+
+    public int getCost() {
+        return cost;
+    }
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    public boolean contains(int x, int y) {
+        return bounds.contains(x, y);
+    }
+
+    public boolean isAvailable(int sun) {
+        return sun >= cost && remainingCooldown <= 0;
+    }
+
+    public void startCooldown() {
+        remainingCooldown = cooldown;
+    }
+
+    public void update(double deltaTime) {
+        remainingCooldown = Math.max(
+            0, remainingCooldown - deltaTime
+        );
+    }
+
+    public void render(Graphics2D g2d, int sun) {
+        Graphics2D g = (Graphics2D) g2d.create();
+
+        int x = bounds.x;
+        int y = bounds.y;
+        int w = bounds.width;
+        int h = bounds.height;
+
+        g.setColor(new Color(238, 222, 174));
+        g.fillRoundRect(x, y, w, h, 12, 12);
+
+        g.setColor(new Color(45, 70, 35));
+        g.setFont(new Font("Arial", Font.BOLD, 17));
+        g.drawString(plantType, x + 12, y + 25);
+
+        g.setFont(new Font("Arial", Font.PLAIN, 15));
+        g.drawString("Sun: " + cost, x + 12, y + 52);
+
+        if (!isAvailable(sun)) {
+            g.setColor(new Color(0, 0, 0, 100));
+            g.fillRoundRect(x, y, w, h, 12, 12);
+        }
+
+        if (remainingCooldown > 0) {
+            g.setColor(Color.WHITE);
+            g.drawString(
+                (int) Math.ceil(remainingCooldown) + "s",
+                x + w - 35, y + 52
+            );
+        }
+
+        g.setColor(selected
+            ? Color.YELLOW
+            : new Color(90, 75, 45));
+
+        g.drawRoundRect(x, y, w, h, 12, 12);
+        g.dispose();
+    }
+
+    public static SeedCard[] createDefaultCards() {
+        return new SeedCard[] {
+            new SeedCard("Peashooter",
+                GameConstant.PEASHOOTER_COST,
+                GameConstant.PEASHOOTER_COOLDOWN,
+                15, 90),
+
+            new SeedCard("Sunflower",
+                GameConstant.SUNFLOWER_COST,
+                GameConstant.SUNFLOWER_COOLDOWN,
+                15, 180),
+
+            new SeedCard("WallNut",
+                GameConstant.WALLNUT_COST,
+                GameConstant.WALLNUT_COOLDOWN,
+                15, 270),
+
+            new SeedCard("CherryBomb",
+                GameConstant.CHERRYBOMB_COST,
+                GameConstant.CHERRYBOMB_COOLDOWN,
+                15, 360),
+
+            new SeedCard("SnowPea",
+                GameConstant.SNOWPEA_COST,
+                GameConstant.SNOWPEA_COOLDOWN,
+                15, 450)
+        };
+    }
+}
