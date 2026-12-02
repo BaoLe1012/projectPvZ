@@ -2,13 +2,13 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
 public abstract class GameObject {
-    protected int x;
-    protected int y;
+    protected double x;
+    protected double y;
     protected int width;
     protected int height;
     protected boolean active = true;
 
-    public GameObject(int x, int y, int width, int height) {
+    public GameObject(double x, double y, int width, int height) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -19,21 +19,23 @@ public abstract class GameObject {
     public abstract void render(Graphics2D g2d);
 
     //cretate hitbox for object
+    /* 
     public Rectangle getBounds(){
         return new Rectangle(x, y, width, height);
     }
-
+    */
+   
     // Getters and setters for position and size
-    public int getX() {
+    public double getX() {
         return x;
     }
-    public void setX(int x) {
+    public void setX(double x) {
         this.x = x;
     }
-    public int getY() {
+    public double getY() {
         return y;
     }
-    public void setY(int y) {
+    public void setY(double y) {
         this.y = y;
     }
     public int getWidth() {
