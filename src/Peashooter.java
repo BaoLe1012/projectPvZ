@@ -4,9 +4,9 @@ import java.util.List;
 
 public class Peashooter extends Plant {
     protected double shootTimer;//timer to track shooting interval
-    protected  static final double SHOOT_INTERVAL = 1.5; // Interval in seconds
-    protected  boolean hasTargetInRow; // Flag to indicate if there is a target in the same row
-    protected  BufferedImage sprite; // Image for the peashooter
+    protected static final double SHOOT_INTERVAL = 1.5; // Interval in seconds
+    protected boolean hasTargetInRow; // Flag to indicate if there is a target in the same row
+    protected BufferedImage sprite; // Image for the peashooter
 
     //constructor default
     public Peashooter(double x, double y, int row, int col) {
@@ -35,7 +35,7 @@ public class Peashooter extends Plant {
     public void render(Graphics2D g2d) {
         g2d.drawImage(sprite, (int)x, (int)y, null);
     }
-    
+
     public void setHasTargetInRow(boolean hasTarget) {
         this.hasTargetInRow = hasTarget;
     }
