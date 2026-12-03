@@ -27,4 +27,9 @@ public abstract class Projectile extends GameObject {
     public void render(Graphics2D g2d) {
         g2d.drawImage(sprite, (int) x, (int) y, null);
     }
+
+    public boolean isFreezing() {
+        // Default implementation does nothing; override in subclasses if needed
+        return false;
+    }
 }
