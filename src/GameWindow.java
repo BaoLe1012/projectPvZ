@@ -41,7 +41,7 @@ public class GameWindow extends JFrame {
     private final List<Sun> suns = new ArrayList<>();
     private final List<LawnMower> lawnMowers= new ArrayList<>();
 
-    private String selectedPlantType = "PEASHOOTER";
+    //private String selectedPlantType = "PEASHOOTER";
     private final SaveManager saveManager = new SaveManager(Path.of("data/saveGame.properties"));
 
     /** Nhà máy tạo cây: (hàng, cột) -> Plant. Do nhánh entity/UI cung cấp. */

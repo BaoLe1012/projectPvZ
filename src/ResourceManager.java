@@ -7,7 +7,6 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import javax.swing.ImageIcon;
-import java.net.URL;
 import java.util.HashMap;
 
 public class ResourceManager {

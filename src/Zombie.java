@@ -23,7 +23,7 @@ public abstract class Zombie extends GameObject implements Damageable {
     protected Image eatSprite;
 
     public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String walkImagePath, String eatImagePath) {
-        super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT +15);
+        super(x, y-20, GameConstants.CELL_WIDTH +25 , GameConstants.CELL_HEIGHT +35);
         this.row= row;
         this.maxHealth = maxHealth;
         this.health= maxHealth;
@@ -68,6 +68,7 @@ public abstract class Zombie extends GameObject implements Damageable {
             if(attackTimer >= ATTACK_INTERVAL){
                 attackTimer=0;
                 targetPlant.takeDamage(this.damage);
+                SoundManager.getInstance().playSound("eat.wav");
             }
         }
     }
