@@ -1,6 +1,3 @@
-package pvz.engine;
-
-import pvz.entity.Zombie;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -116,7 +113,7 @@ public class WaveManager {
     public boolean isLevelComplete(List<Zombie> zombies) {
         if (state != State.FINISHED) return false;
         for (Zombie z : zombies) {
-            if (z.isAlive()) return false;
+            if (z.isActive()) return false;
         }
         return true;
     }

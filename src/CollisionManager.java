@@ -1,8 +1,3 @@
-package pvz.engine;
-
-import pvz.entity.Plant;
-import pvz.entity.Projectile;
-import pvz.entity.Zombie;
 
 import java.awt.*;
 import java.util.List;
@@ -42,7 +37,7 @@ public class CollisionManager {
 
             // Chọn zombie gần nhất (bên trái nhất) đang chạm đạn
             for (Zombie z : zombies) {
-                if (!z.isAlive() || z.getRow() != p.getRow()) continue;
+                if (!z.isActive() || z.getRow() != p.getRow()) continue;
                 if (pBounds.intersects(z.getBounds())
                         && (target == null || z.getX() < target.getX())) {
                     target = z;
@@ -60,7 +55,7 @@ public class CollisionManager {
     /** Zombie chạm vào cây cùng hàng sẽ dừng lại ăn; hết cây thì đi tiếp. */
     private void handleZombieEating(List<Zombie> zombies) {
         for (Zombie z : zombies) {
-            if (!z.isAlive()) continue;
+            if (!z.isActive()) continue;
 
             Plant victim = findPlantInFront(z);
             z.setTarget(victim); // null => tiếp tục đi
@@ -81,7 +76,7 @@ public class CollisionManager {
 
     private boolean checkZombieReachedHouse(List<Zombie> zombies) {
         for (Zombie z : zombies) {
-            if (z.isAlive() && z.getX() + z.getBounds().width < LawnGrid.leftEdge()) {
+            if (z.isActive() && z.getX() + z.getBounds().width < LawnGrid.leftEdge()) {
                 return true;
             }
         }

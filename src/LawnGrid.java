@@ -1,6 +1,3 @@
-package pvz.engine;
-
-import pvz.entity.Plant;
 
 import java.awt.*;
 
@@ -94,7 +91,7 @@ public class LawnGrid {
     public void removeDeadPlants() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (cells[r][c] != null && !cells[r][c].isAlive()) {
+                if (cells[r][c] != null && !cells[r][c].isDestroyed()) {
                     cells[r][c] = null;
                 }
             }

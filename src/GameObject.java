@@ -19,11 +19,11 @@ public abstract class GameObject {
     public abstract void render(Graphics2D g2d);
 
     //cretate hitbox for object
-    /*
+    
     public Rectangle getBounds(){
         return new Rectangle(x, y, width, height);
     }
-    */
+    
 
     // Getters and setters for position and size
     public double getX() {

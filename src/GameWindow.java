@@ -97,10 +97,10 @@ public class GameWindow extends JFrame {
     }
 
     private void cleanup() {
-        plants.removeIf(p -> !p.isAlive());
+        plants.removeIf(p -> !p.isDestroyed());
         grid.removeDeadPlants();
-        zombies.removeIf(z -> !z.isAlive());
-        projectiles.removeIf(p -> !p.isActive() || p.getX() > WIDTH);
+        zombies.removeIf(z -> !z.isDestroyed());
+        projectiles.removeIf(p -> !p.isDestroyed() || p.getX() > WIDTH);
     }
 
     public void restart() {
