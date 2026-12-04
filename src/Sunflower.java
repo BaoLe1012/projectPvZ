@@ -8,7 +8,7 @@ public class Sunflower extends Plant {
     
     //constructor
     public Sunflower(double x, double y, int row, int col){
-        super(x, y, row, col,  GameConstant.DEFAULT_PLANT_HP, GameConstant.SUNFLOWER_COST);
+        super(x, y, row, col,  GameConstants.DEFAULT_PLANT_HP, GameConstants.SUNFLOWER_COST);
         this.sunTimer = 0.0;
         this.sprite= ResourceManager.getInstance().getImage("plants/sunflower.png");
     }

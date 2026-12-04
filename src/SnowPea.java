@@ -7,7 +7,7 @@ public class SnowPea extends Peashooter {
 
     //constructor default
     public SnowPea(double x, double y, int row, int col) {
-        this(x, y, row, col, GameConstant.DEFAULT_PLANT_HP, GameConstant.SNOWPEA_COST);
+        this(x, y, row, col, GameConstants.DEFAULT_PLANT_HP, GameConstants.SNOWPEA_COST);
     }
 
     //constructor with custom health and cost

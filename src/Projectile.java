@@ -18,7 +18,7 @@ public abstract class Projectile extends GameObject {
     public void update(double deltaTime) {
         // Move the projectile to the right based on its speed and deltaTime
         this.x += speed * deltaTime;
-        if(this.x > GameConstant.SCREEN_WIDTH) {
+        if(this.x > GameConstants.SCREEN_WIDTH) {
             destroy(); // Mark the projectile as inactive if it goes off-screen
         }
     }

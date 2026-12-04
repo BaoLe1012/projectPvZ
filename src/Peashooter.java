@@ -10,7 +10,7 @@ public class Peashooter extends Plant {
 
     //constructor default
     public Peashooter(double x, double y, int row, int col) {
-        this(x, y, row, col, GameConstant.DEFAULT_PLANT_HP, GameConstant.PEASHOOTER_COST);
+        this(x, y, row, col, GameConstants.DEFAULT_PLANT_HP, GameConstants.PEASHOOTER_COST);
     }
 
     //constructor with custom health and cost

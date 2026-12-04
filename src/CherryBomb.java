@@ -6,7 +6,7 @@ public class CherryBomb extends Plant{
 
     //constructor default
     public CherryBomb(double x, double y, int row, int col){
-        super(x, y, row, col, GameConstant.DEFAULT_PLANT_HP, GameConstant.CHERRYBOMB_COST);
+        super(x, y, row, col, GameConstants.DEFAULT_PLANT_HP, GameConstants.CHERRYBOMB_COST);
         this.sprite= ResourceManager.getInstance().getImage("plants/cherrybomb.png");
     }
 

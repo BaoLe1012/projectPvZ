@@ -21,7 +21,7 @@ public abstract class Zombie extends GameObject implements Damageable {
     protected BufferedImage sprite;
 
     public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath) {
-        super(x, y, GameConstant.CELL_WIDTH, GameConstant.CELL_HEIGHT +15);
+        super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT +15);
         this.row= row;
         this.maxHealth = health;
         this.health= maxHealth;
@@ -105,6 +105,11 @@ public abstract class Zombie extends GameObject implements Damageable {
     @Override
     public int getHealth() {
         return this.health;
+    }
+
+    @Override
+    public  int getMaxHealth(){
+        return this.maxHealth;
     }
     
     //getter and setter for Collision Manager

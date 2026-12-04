@@ -1,4 +1,4 @@
-public class GameConstant {
+public class GameConstants {
 
     //Screen dimensions
     public static final int SCREEN_WIDTH = 1024;
