@@ -1,0 +1,125 @@
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.awt.Color;
+
+public abstract class Zombie extends GameObject implements Damageable {
+    protected int health;
+    protected int maxHealth;
+    protected double baseSpeed;
+    protected double currentSpeed;
+    protected int damage;
+    protected int row;
+
+    protected boolean isAttacking;
+    protected double attackTimer;
+    protected static final double ATTACK_INTERVAL= 1.0;
+
+    protected boolean isSlowed;
+    protected double slowTimer;
+    protected static final double SLOW_DURATION = 4.0;
+
+    protected BufferedImage sprite;
+
+    public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath) {
+        super(x, y, GameConstant.CELL_WIDTH, GameConstant.CELL_HEIGHT +15);
+        this.row= row;
+        this.maxHealth = health;
+        this.health= maxHealth;
+        this.baseSpeed = speed; 
+        this.currentSpeed= speed;
+        this.damage=damage;
+
+        this.isAttacking=false;
+        this.attackTimer=0;
+        this.isSlowed=false;
+        this.slowTimer=0;
+
+        this.sprite= ResourceManager.getInstance().getImage(imagePath);
+    }
+
+    @Override
+    public void update(double deltaTime) {
+        // cout time slow
+        if(isSlowed){
+            slowTimer -= deltaTime;
+            if(slowTimer <=0){
+                isSlowed=false;
+                currentSpeed= baseSpeed; // return the base speed when end freeze
+            }
+        }
+        //if no blocking, countine to left
+        if(!isAttacking){
+            this.x -= currentSpeed*deltaTime;
+        } else {
+            //eating ( include freeze)
+            double effectiveDelta = isSlowed ? deltaTime * 0.5 : deltaTime;
+            attackTimer += effectiveDelta;
+        }
+    }
+
+    //call fuct Collision when reach plant
+    public int tryAttacking(){
+        if(isAttacking && attackTimer >= ATTACK_INTERVAL){
+            attackTimer = 0;
+            return this.damage;
+        }
+        return 0;
+    }
+
+    //apply slow
+    public void applySlow(){
+        this.isSlowed=true;
+        this.slowTimer=SLOW_DURATION;
+        this.currentSpeed=this.baseSpeed*0.5;
+    }
+
+    @Override
+    public void render(Graphics2D g2d) {
+        if (sprite != null) {
+            g2d.drawImage(sprite, (int)x, (int)y, width, height, null);
+        }
+        if(isSlowed){
+            g2d.setColor(new Color(0, 150,225, 80));
+            g2d.fillRect((int)x, (int)y, width, height);
+        }
+    }
+
+    //link interface damageable
+    @Override
+    public void takeDamage(int amount) {
+        if(isDestroyed()){
+            return ;
+        }
+        this.health -= amount;
+        if (this.health <= 0) {
+            this.health = 0;
+            destroy();
+        }
+    }
+
+    @Override
+    public boolean isDestroyed(){
+        return this.health <= 0 || !this.active;
+    }
+
+    @Override
+    public int getHealth() {
+        return this.health;
+    }
+    
+    //getter and setter for Collision Manager
+    public int getRow(){
+        return row;
+    }
+
+    public boolean isAttacking(){
+        return isAttacking;
+    }
+
+    public void isAttacking( boolean attacking){
+        this.isAttacking= attacking;
+        if(!attacking){
+            this.attackTimer= 0;// reset frame eating when zombie done or walk
+        }
+    }
+}
