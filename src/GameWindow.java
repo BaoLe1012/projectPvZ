@@ -1,8 +1,3 @@
-package pvz.engine;
-
-import pvz.entity.Plant;
-import pvz.entity.Projectile;
-import pvz.entity.Zombie;
 
 import javax.swing.*;
 import java.awt.*;
