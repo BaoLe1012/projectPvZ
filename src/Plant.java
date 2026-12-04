@@ -1,3 +1,4 @@
+
 public abstract class Plant extends GameObject implements Damageable {
     protected int health;
     protected int maxHealth;
@@ -7,7 +8,7 @@ public abstract class Plant extends GameObject implements Damageable {
 
     //constructor
     public Plant(double x, double y, int row, int col, int maxHealth, int cost) {
-        super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT); // Width and height can be initialized to 0 for now
+        super(x+5, y+5, GameConstants.CELL_WIDTH -10, GameConstants.CELL_HEIGHT - 10); // Width and height can be initialized to 0 for now
         this.cost = cost;
         this.row = row;
         this.col = col;

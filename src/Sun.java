@@ -15,7 +15,7 @@ public class Sun extends GameObject {
         super(x, y, 44, 44);
         this.value= GameConstants.SUN_VALUE;
         this.targetY = targetY;
-        this.sprite= ResourceManager.getInstance().getImage("ui/sun/png");
+        this.sprite= ResourceManager.getInstance().getImage("ui/sun.png");
     }
 
     //contructor default

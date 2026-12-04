@@ -1,13 +1,13 @@
 import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
+import java.awt.Image;
 
 public class WallNut extends Plant {
-    private BufferedImage sprite; // Image for the WallNut
+    private Image sprite; // Image for the WallNut
 
     // Constructor
     public WallNut(double x, double y, int row, int col) {
         super(x, y, row, col, GameConstants.WALLNUT_HP, GameConstants.WALLNUT_COST);
-        this.sprite = ResourceManager.getInstance().getImage("plants/wallnut.png");
+        this.sprite = ResourceManager.getInstance().getImage("plants/wallnut.gif");
     }
 
     @Override
@@ -17,7 +17,9 @@ public class WallNut extends Plant {
 
     @Override
     public void render(Graphics2D g2d) {
-        g2d.drawImage(sprite, (int)x, (int)y, null);
+        if (sprite != null) {
+            g2d.drawImage(sprite, (int) x, (int) y, width, height, null);
+        }
     }
     
 }

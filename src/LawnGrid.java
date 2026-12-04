@@ -117,7 +117,7 @@ public class LawnGrid {
     /** Vẽ nền cỏ dạng bàn cờ và ô đang được trỏ chuột (nếu có). */
     public void draw(Graphics2D g, int hoverRow, int hoverCol) {
         if(background != null){
-            g.drawImage( background, 0 ,0, GameConstants.SCREEN_WIDTH, GameConstants.SCREEN_HEIGHT,null);
+            g.drawImage( background, 0 ,0, GameWindow.WIDTH, GameWindow.HEIGHT,null);
         } else{
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {

@@ -2,17 +2,42 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
-
 import javax.imageio.ImageIO;
-
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import java.net.URL;
+import java.util.HashMap;
 
 public class ResourceManager {
     private static ResourceManager instance;
     private final Map<String, BufferedImage> imageCache;
     private ResourceManager(){
         imageCache = new java.util.HashMap<>();
+    }
+
+    private final Map<String, Image> animatedCache = new HashMap<>();
+
+    public Image getAnimatedImage(String relativePath) {
+        if (animatedCache.containsKey(relativePath)) {
+            return animatedCache.get(relativePath);
+        }
+        String fullPath = "resources/images/" + relativePath;
+        File file = new File(fullPath);
+        if (!file.exists()) {
+            file = new File("projectPvZ/" + fullPath);
+        }
+        if (file.exists()) {
+            Image img = new ImageIcon(file.getAbsolutePath()).getImage();
+            animatedCache.put(relativePath, img);
+            return img;
+        } else {
+            System.err.println("Animated image not found: " + fullPath);
+        }
+        Image placeholder = createPlaceholderImage(64, 64, relativePath);
+        animatedCache.put(relativePath, placeholder);
+        return placeholder;
     }
 
     public static synchronized ResourceManager getInstance() {
@@ -32,9 +57,16 @@ public class ResourceManager {
         try{
             File file = new File(fullPath);
             if(!file.exists()){
+                file= new File("projectPvZ/" + fullPath);
+            }
+            if(file.exists()){
                 BufferedImage img = ImageIO.read(file);
-                imageCache.put(relativePath, img);
-                return img;
+                if(img != null){
+                    imageCache.put(relativePath, img);
+                    return img;
+                }
+            } else {
+                System.err.println("Image not found: " + fullPath);
             }
         }
         catch(IOException e){

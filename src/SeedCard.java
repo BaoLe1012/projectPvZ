@@ -2,6 +2,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 
 public class SeedCard {
 
@@ -9,6 +10,7 @@ public class SeedCard {
     private final int cost;
     private final double cooldown;
     private final Rectangle bounds;
+    private final BufferedImage icon;
 
     private double remainingCooldown;
     private boolean selected;
@@ -18,7 +20,8 @@ public class SeedCard {
         this.plantType = plantType;
         this.cost = cost;
         this.cooldown = cooldown;
-        this.bounds = new Rectangle(x, y, 200, 75);
+        this.bounds = new Rectangle(x, y, 160, 75);
+        this.icon = ResourceManager.getInstance().getImage("cards/" + plantType + ".png");
     }
 
     public String getPlantType() {
@@ -66,11 +69,15 @@ public class SeedCard {
         g.setColor(new Color(238, 222, 174));
         g.fillRoundRect(x, y, w, h, 12, 12);
 
+        if(icon != null){
+            g.drawImage(icon, x + w - 54, y + 12, 46, 50, null);
+        }
+        
         g.setColor(new Color(45, 70, 35));
-        g.setFont(new Font("Arial", Font.BOLD, 17));
+        g.setFont(new Font("Arial", Font.BOLD, 13));
         g.drawString(plantType, x + 12, y + 25);
 
-        g.setFont(new Font("Arial", Font.PLAIN, 15));
+        g.setFont(new Font("Arial", Font.PLAIN, 13));
         HudOverlay.drawSunIcon(g, x + 22, y + 47, 6);
 
         g.setColor(new Color(45, 70, 35));
@@ -99,27 +106,27 @@ public class SeedCard {
 
     public static SeedCard[] createDefaultCards() {
         return new SeedCard[] {
-            new SeedCard("Peashooter",
+            new SeedCard("PEASHOOTER",
                 GameConstants.PEASHOOTER_COST,
                 GameConstants.PEASHOOTER_COOLDOWN,
                 15, 90),
 
-            new SeedCard("Sunflower",
+            new SeedCard("SUNFLOWER",
                 GameConstants.SUNFLOWER_COST,
                 GameConstants.SUNFLOWER_COOLDOWN,
                 15, 180),
 
-            new SeedCard("WallNut",
+            new SeedCard("WALLNUT",
                 GameConstants.WALLNUT_COST,
                 GameConstants.WALLNUT_COOLDOWN,
                 15, 270),
 
-            new SeedCard("CherryBomb",
+            new SeedCard("CHERRYBOMB",
                 GameConstants.CHERRYBOMB_COST,
                 GameConstants.CHERRYBOMB_COOLDOWN,
                 15, 360),
 
-            new SeedCard("SnowPea",
+            new SeedCard("SNOWPEA",
                 GameConstants.SNOWPEA_COST,
                 GameConstants.SNOWPEA_COOLDOWN,
                 15, 450)

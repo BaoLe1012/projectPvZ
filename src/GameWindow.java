@@ -5,9 +5,12 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import java.util.function.BiFunction;
+import java.nio.file.Path;
 
 /**
  * Cửa sổ chính + vòng lặp game (~60 FPS).
@@ -15,8 +18,12 @@ import java.util.function.BiFunction;
  */
 public class GameWindow extends JFrame {
 
-    public static final int WIDTH = LawnGrid.rightEdge() + 100;
-    public static final int HEIGHT = LawnGrid.OFFSET_Y + LawnGrid.ROWS * LawnGrid.CELL_HEIGHT + 40;
+    private final HudOverlay hudOverlay = new HudOverlay();
+    private final SeedCard[] seedCards = SeedCard.createDefaultCards();
+    private SeedCard selectedCard = null;
+
+    public static final int WIDTH = Math.max(GameConstants.SCREEN_WIDTH, 900);
+    public static final int HEIGHT = Math.max(GameConstants.SCREEN_HEIGHT, 600);
     private static final int FPS = 60;
 
     public enum GameState { PLAYING, PAUSED, WON, LOST }
@@ -30,8 +37,12 @@ public class GameWindow extends JFrame {
     private final List<Projectile> projectiles = new ArrayList<>();
     // Thực thể sinh ra trong lúc update được gom lại, thêm sau để tránh ConcurrentModificationException
     private final List<Projectile> pendingProjectiles = new ArrayList<>();
+    
+    private final List<Sun> suns = new ArrayList<>();
+    private final List<LawnMower> lawnMowers= new ArrayList<>();
 
     private String selectedPlantType = "PEASHOOTER";
+    private final SaveManager saveManager = new SaveManager(Path.of("data/saveGame.properties"));
 
     /** Nhà máy tạo cây: (hàng, cột) -> Plant. Do nhánh entity/UI cung cấp. */
     private BiFunction<Integer, Integer, Plant> plantFactory;
@@ -44,6 +55,7 @@ public class GameWindow extends JFrame {
     private GameState state = GameState.PLAYING;
     private int sun = 150;
     private int hoverRow = -1, hoverCol = -1;
+    private double skySunTimer = 4.0; // Mặt trời đầu tiên rơi sau 5 giây
 
     public GameWindow(WaveManager waveManager) {
         super("Plants vs Zombies");
@@ -51,10 +63,14 @@ public class GameWindow extends JFrame {
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
-        add(panel);
+
+        panel.setPreferredSize(new Dimension(WIDTH, HEIGHT));
+        setContentPane(panel);
         pack();
+        setSize(WIDTH, HEIGHT);
         setLocationRelativeTo(null);
 
+        initLawnMowers();
         loop = new Timer(1000 / FPS, e -> tick());
     }
 
@@ -80,14 +96,24 @@ public class GameWindow extends JFrame {
     private void update(double dt) {
         waveManager.update(dt, zombies);
 
+        skySunTimer -= dt;
+        if(skySunTimer <= 0){
+            skySunTimer = 8.0;
+            int rx = GameConstants.GRID_OFFSET_X + (int)(Math.random() * (LawnGrid.COLS * LawnGrid.CELL_WIDTH-50));
+            int ty = GameConstants.GRID_OFFSET_Y + (int)(Math.random() * (LawnGrid.ROWS * LawnGrid.CELL_HEIGHT -50));
+            suns.add(new Sun(rx, -30, ty));
+        }
         for (Plant p : plants) p.update(dt);
         for (Zombie z : zombies) z.update(dt);
         for (Projectile p : projectiles) p.update(dt);
+        for (Sun s : suns) s.update(dt);
+        for (LawnMower m : lawnMowers) m.update(dt);
+        for (SeedCard card : seedCards) card.update(dt);
 
         projectiles.addAll(pendingProjectiles);
         pendingProjectiles.clear();
 
-        if (collisionManager.update(zombies, projectiles)) {
+        if (collisionManager.update(zombies, projectiles, lawnMowers)) {
             state = GameState.LOST;
         }
 
@@ -116,6 +142,13 @@ public class GameWindow extends JFrame {
         state = GameState.PLAYING;
     }
 
+    private void initLawnMowers() {
+    lawnMowers.clear();
+    for (int r = 0; r < LawnGrid.ROWS; r++) {
+        lawnMowers.add(EntityFactory.createLawnMower(r));
+    }
+}
+
     // ---------- API cho thực thể (Plant gọi trong update) ----------
 
     public void addProjectile(Projectile p) {
@@ -142,14 +175,22 @@ public class GameWindow extends JFrame {
     // ---------- Trồng cây ----------
 
     private void tryPlant(int row, int col) {
-        if (plantFactory == null || !grid.isInside(row, col)
-                || grid.isOccupied(row, col) || sun < plantCost) {
+        if (selectedCard == null || !grid.isInside(row, col)
+                || grid.isOccupied(row, col) || !selectedCard.isAvailable(sun)) {
             return;
         }
-        Plant plant = plantFactory.apply(row, col);
+        Plant plant = EntityFactory.createPlant(selectedCard.getPlantType(), row, col);
+        if (plant instanceof Peashooter shooter) {
+            shooter.setGameWindow(this);
+        } else if (plant instanceof Sunflower flower) {
+            flower.setGameWindow(this);
+        }
         if (plant != null && grid.placePlant(plant, row, col)) {
             plants.add(plant);
-            sun -= plantCost;
+            sun -= selectedCard.getCost();
+            selectedCard.startCooldown();
+            selectedCard.setSelected(false);
+            selectedCard = null;
         }
     }
 
@@ -171,11 +212,42 @@ public class GameWindow extends JFrame {
 
                 @Override
                 public void mousePressed(MouseEvent e) {
-                    if (state == GameState.PLAYING) {
-                        tryPlant(grid.rowAt(e.getY()), grid.colAt(e.getX()));
+                    requestFocusInWindow();
+                    if (state != GameState.PLAYING) return;
+
+                    int mx = e.getX();
+                    int my = e.getY();
+
+                    // 1. Nhặt mặt trời rơi trên màn hình
+                    for (Sun s : suns) {
+                        if (s.isActive() && s.getBounds().contains(mx, my)) {
+                            sun += s.collect();
+                            return;
+                        }
                     }
+
+                    // 2. Chọn hoặc bỏ chọn thẻ SeedCard bên trái
+                    for (SeedCard card : seedCards) {
+                        if (card.contains(mx, my)) {
+                            if (card.isAvailable(sun)) {
+                                if (selectedCard == card) {
+                                    card.setSelected(false);
+                                    selectedCard = null;
+                                } else {
+                                    if (selectedCard != null) selectedCard.setSelected(false);
+                                    card.setSelected(true);
+                                    selectedCard = card;
+                                }
+                            }
+                            return;
+                        }
+                    }
+
+                    // 3. Đặt cây đang chọn xuống ô cỏ
+                    tryPlant(grid.rowAt(my), grid.colAt(mx));
                 }
             };
+
             addMouseListener(mouse);
             addMouseMotionListener(mouse);
 
@@ -190,6 +262,9 @@ public class GameWindow extends JFrame {
                         case KeyEvent.VK_R -> {
                             if (state == GameState.WON || state == GameState.LOST) restart();
                         }
+                        case KeyEvent.VK_S -> {
+                            if (state == GameState.PLAYING) saveGame();
+                        }
                         default -> { }
                     }
                 }
@@ -203,15 +278,27 @@ public class GameWindow extends JFrame {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
             grid.draw(g, hoverRow, hoverCol);
+            for(LawnMower m : lawnMowers) m.render(g);
             for (Plant p : plants) p.render(g);
             for (Zombie z : zombies) z.render(g);
             for (Projectile p : projectiles) p.render(g);
+            for (Sun s : suns) s.render(g);
 
+            hudOverlay.render(g, sun, waveManager.getCurrentWaveNumber(),waveManager.getTotalWaves());
+
+            for( SeedCard card : seedCards){
+                card.render(g, sun);
+            }
+
+            drawOverlay(g);
+
+            /* 
             drawHud(g);
             drawOverlay(g);
+            */
         }
 
-        private void drawHud(Graphics2D g) {
+/*         private void drawHud(Graphics2D g) {
             g.setColor(new Color(0, 0, 0, 150));
             g.fillRoundRect(10, 10, 260, 50, 12, 12);
             g.setColor(Color.YELLOW);
@@ -226,12 +313,12 @@ public class GameWindow extends JFrame {
             }
             g.drawString(wave, 120, 41);
         }
-
+*/
         private void drawOverlay(Graphics2D g) {
             String msg = switch (state) {
-                case PAUSED -> "PAUSED - nhấn P để tiếp tục";
-                case WON -> "BẠN THẮNG! - nhấn R để chơi lại";
-                case LOST -> "ZOMBIE ĐÃ ĂN NÃO BẠN! - nhấn R";
+                case PAUSED -> "PAUSED - Press P to countinue";
+                case WON -> "YOU WIN! - Press R to play again";
+                case LOST -> "ZOMBIE WIN! - Press R";
                 default -> null;
             };
             if (msg == null) return;
@@ -243,5 +330,68 @@ public class GameWindow extends JFrame {
             FontMetrics fm = g.getFontMetrics();
             g.drawString(msg, (getWidth() - fm.stringWidth(msg)) / 2, getHeight() / 2);
         }
+    }
+
+    //save state game
+    public void saveGame(){
+        try {
+        Properties props = new Properties();
+        props.setProperty("sun", String.valueOf(sun));
+        props.setProperty("wave", String.valueOf(waveManager.getCurrentWaveNumber()));
+
+        StringBuilder sb = new StringBuilder();
+        for (Plant p : plants) {
+            if (p.isActive()) {
+                sb.append(p.getRow()).append(",")
+                  .append(p.getCol()).append(",")
+                  .append(p.getClass().getSimpleName().toUpperCase())
+                  .append(";");
+        }
+    }
+    props.setProperty("plants", sb.toString());
+    saveManager.save(props);
+        System.out.println("Save game successfully!");
+    } catch (IOException e){
+        System.err.print("Error to save: " + e.getMessage());
+    }
+}
+    public boolean loadGame(){
+        if(!saveManager.hasSave()){
+            return false;
+        }
+        
+    try {
+        Properties props = saveManager.load();
+        restart(); // Làm sạch màn chơi trước khi nạp dữ liệu cũ
+
+        this.sun = Integer.parseInt(props.getProperty("sun", "150"));
+
+        String plantsData = props.getProperty("plants", "");
+        if (!plantsData.isEmpty()) {
+            for (String item : plantsData.split(";")) {
+                if (item.isBlank()) continue;
+                String[] parts = item.split(",");
+                int r = Integer.parseInt(parts[0]);
+                int c = Integer.parseInt(parts[1]);
+                String type = parts[2]; // Ví dụ: "PEASHOOTER", "SUNFLOWER"
+
+                Plant p = EntityFactory.createPlant(type, r, c);
+                if (p != null && grid.placePlant(p, r, c)) {
+                    plants.add(p);
+                }
+            }
+        }
+        return true;
+    } catch (IOException | NumberFormatException e) {
+        System.err.println("Error to load: " + e.getMessage());
+        return false;
+        }
+    }
+
+    public void spawnSun(double x, double y) {
+    suns.add(new Sun(x, y, y + 20));
+}
+    public boolean hasZombieAhead(int row, double x) {
+        return CollisionManager.hasZombieAhead(zombies, row,(int) x);
     }
 }

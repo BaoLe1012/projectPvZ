@@ -36,12 +36,20 @@ public class EntityFactory {
             switch (type.toUpperCase()) {
                 case "NORMAL":
                     return new NormalZombie(spawnX, spawnY, row);
+                case "CONE":    
                 case "CONEHEAD":
                     return new ConeheadZombie(spawnX, spawnY, row);
+                case "BUCKET":    
                 case "BUCKETHEAD":
                     return new BucketheadZombie(spawnX, spawnY, row);   
                 default:
                     return null;
             }
+    }
+
+    public static LawnMower createLawnMower(int row) {
+        double x = GameConstants.GRID_OFFSET_X - 70;
+        double y = GameConstants.GRID_OFFSET_Y + row * GameConstants.CELL_HEIGHT + 5;
+        return new LawnMower(x, y, row);
     }
 }

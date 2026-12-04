@@ -1,6 +1,8 @@
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.awt.Color;
+import java.awt.Image;
 
 public abstract class Zombie extends GameObject implements Damageable {
     protected int health;
@@ -19,7 +21,7 @@ public abstract class Zombie extends GameObject implements Damageable {
     protected double slowTimer;
     protected static final double SLOW_DURATION = 4.0;
 
-    protected BufferedImage sprite;
+    protected Image sprite;
 
     public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath) {
         super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT +15);
@@ -36,7 +38,7 @@ public abstract class Zombie extends GameObject implements Damageable {
         this.isSlowed=false;
         this.slowTimer=0;
 
-        this.sprite= ResourceManager.getInstance().getImage(imagePath);
+        this.sprite= ResourceManager.getInstance().getAnimatedImage(imagePath);
     }
 
     @Override

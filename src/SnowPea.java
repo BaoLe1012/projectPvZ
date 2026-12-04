@@ -1,5 +1,4 @@
 import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
 
 public class SnowPea extends Peashooter {
     private static final double SLOW_EFFECT_DURATION = 3.0; // Duration of the slow effect in seconds
@@ -13,7 +12,7 @@ public class SnowPea extends Peashooter {
     //constructor with custom health and cost
     protected SnowPea(double x, double y, int row, int col, int maxHealth, int cost) {
         super(x, y, row, col, maxHealth, cost);
-        this.sprite = ResourceManager.getInstance().getImage("plants/snowpea.png");
+        this.sprite = ResourceManager.getInstance().getAnimatedImage("plants/snowpea.gif");
     }
 
     @Override
@@ -24,7 +23,9 @@ public class SnowPea extends Peashooter {
 
     @Override
     public void render(Graphics2D g2d) {
-        g2d.drawImage(sprite, (int)x, (int)y, null);
+    if (sprite != null) {
+        g2d.drawImage(sprite, (int) x, (int) y, width, height, null);
     }
+}
     
 }

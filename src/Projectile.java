@@ -27,17 +27,20 @@ public abstract class Projectile extends GameObject {
 
     @Override
     public void render(Graphics2D g2d) {
-        if(sprite != null ){
-        g2d.drawImage(sprite, (int) x, (int) y, null);
+        if (sprite != null) {
+            g2d.drawImage(sprite, (int) x, (int) y, width, height, null);
         }
     }
 
-    public void onHit(Zombie target){
-        if( target == null || !isActive()) { return; }
+    public void onHit(Zombie target) {
+        if (target == null || !isActive()) {
+            return;
+        }
         target.takeDamage(this.damage);
-        if(isFreezing()){
+        if (isFreezing()) {
             target.applySlow();
         }
+        destroy();
     }
 
     public boolean isFreezing() {

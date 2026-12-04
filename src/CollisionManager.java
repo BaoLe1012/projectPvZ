@@ -15,15 +15,16 @@ public class CollisionManager {
     public CollisionManager(LawnGrid grid) {
         this.grid = grid;
     }
-
+    
     /**
      * Chạy toàn bộ kiểm tra va chạm.
      *
      * @return true nếu có zombie đã vào tới nhà (game over)
      */
-    public boolean update(List<Zombie> zombies, List<Projectile> projectiles) {
+    public boolean update(List<Zombie> zombies, List<Projectile> projectiles, List<LawnMower> lawnMowers) {
         handleProjectileHits(zombies, projectiles);
         handleZombieEating(zombies);
+        handleLawnMowers(zombies, lawnMowers);
         return checkZombieReachedHouse(zombies);
     }
 
@@ -72,9 +73,31 @@ public class CollisionManager {
         return null;
     }
 
+    private void handleLawnMowers(List<Zombie> zombies, List<LawnMower> lawnMowers){
+        for(LawnMower mower : lawnMowers){
+            if(!mower.isActive()) continue;
+
+            double mowerRightEdge = mower.getX() + mower.getBounds().width;
+            double mowerLeftEdge = mower.getX();
+
+            for( Zombie z : zombies ){
+            if(!z.isActive() || z.getRow() != mower.getRow()) continue;
+
+            double zombieLeft = z.getX();
+            double zombieRight = z.getX() + z.getBounds().width;
+            if(zombieLeft <= mowerRightEdge && zombieRight >= mowerLeftEdge){
+                if(!mower.isTriggered()){
+                    mower.trigger();
+                    SoundManager.getInstance().playSound("lawnmower.wav");
+                }
+                z.destroy();
+            }
+        }
+    }
+}
     private boolean checkZombieReachedHouse(List<Zombie> zombies) {
         for (Zombie z : zombies) {
-            if (z.isActive() && z.getX() + z.getBounds().width < LawnGrid.leftEdge()) {
+            if (z.isActive() && z.getX() + z.getBounds().width < LawnGrid.leftEdge()-65) {
                 return true;
             }
         }
