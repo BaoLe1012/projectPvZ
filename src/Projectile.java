@@ -1,5 +1,6 @@
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+
 public abstract class Projectile extends GameObject {
     protected double speed;
     protected int damage;
@@ -11,6 +12,7 @@ public abstract class Projectile extends GameObject {
         super(x, y, 24, 24); // Set width and height to 24 for the projectile
         this.damage = damage;
         this.row = row;
+        this.speed= GameConstants.PROJECTILE_SPEED;
         this.sprite = ResourceManager.getInstance().getImage(imagePath); // Load the projectile image
     }
     
@@ -25,11 +27,32 @@ public abstract class Projectile extends GameObject {
 
     @Override
     public void render(Graphics2D g2d) {
+        if(sprite != null ){
         g2d.drawImage(sprite, (int) x, (int) y, null);
+        }
+    }
+
+    public void onHit(Zombie target){
+        if( target == null || !isActive()) { return; }
+        target.takeDamage(this.damage);
+        if(isFreezing()){
+            target.applySlow();
+        }
     }
 
     public boolean isFreezing() {
-        // Default implementation does nothing; override in subclasses if needed
         return false;
+    }
+
+    public int getRow(){
+        return this.row;
+    }
+
+    public int getDamage(){
+        return this.damage;
+    }
+
+    public void deactivate(){
+        destroy();
     }
 }

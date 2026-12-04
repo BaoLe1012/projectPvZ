@@ -45,9 +45,7 @@ public class CollisionManager {
             }
 
             if (target != null) {
-                target.takeDamage(p.getDamage());
                 p.onHit(target);
-                p.deactivate();
             }
         }
     }
@@ -67,7 +65,7 @@ public class CollisionManager {
         int row = z.getRow();
         for (int col = 0; col < LawnGrid.COLS; col++) {
             Plant plant = grid.getPlant(row, col);
-            if (plant != null && plant.isAlive() && zBounds.intersects(plant.getBounds())) {
+            if (plant != null && plant.isActive() && zBounds.intersects(plant.getBounds())) {
                 return plant;
             }
         }
@@ -86,7 +84,7 @@ public class CollisionManager {
     /** Dùng cho cây bắn đạn: còn zombie nào phía trước trên hàng này không? */
     public static boolean hasZombieAhead(List<Zombie> zombies, int row, int x) {
         for (Zombie z : zombies) {
-            if (z.isAlive() && z.getRow() == row
+            if (z.isActive() && z.getRow() == row
                     && z.getX() > x && z.getX() < LawnGrid.rightEdge()) {
                 return true;
             }

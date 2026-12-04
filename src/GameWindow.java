@@ -31,6 +31,8 @@ public class GameWindow extends JFrame {
     // Thực thể sinh ra trong lúc update được gom lại, thêm sau để tránh ConcurrentModificationException
     private final List<Projectile> pendingProjectiles = new ArrayList<>();
 
+    private String selectedPlantType = "PEASHOOTER";
+
     /** Nhà máy tạo cây: (hàng, cột) -> Plant. Do nhánh entity/UI cung cấp. */
     private BiFunction<Integer, Integer, Plant> plantFactory;
     private int plantCost = 100;
@@ -78,7 +80,7 @@ public class GameWindow extends JFrame {
     private void update(double dt) {
         waveManager.update(dt, zombies);
 
-        for (Plant p : plants) p.update(dt, this);
+        for (Plant p : plants) p.update(dt);
         for (Zombie z : zombies) z.update(dt);
         for (Projectile p : projectiles) p.update(dt);
 
@@ -97,10 +99,10 @@ public class GameWindow extends JFrame {
     }
 
     private void cleanup() {
-        plants.removeIf(p -> !p.isDestroyed());
+        plants.removeIf(p -> !p.isActive());
         grid.removeDeadPlants();
-        zombies.removeIf(z -> !z.isDestroyed());
-        projectiles.removeIf(p -> !p.isDestroyed() || p.getX() > WIDTH);
+        zombies.removeIf(z -> !z.isActive());
+        projectiles.removeIf(p -> !p.isActive() || p.getX() > WIDTH);
     }
 
     public void restart() {
@@ -201,9 +203,9 @@ public class GameWindow extends JFrame {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
             grid.draw(g, hoverRow, hoverCol);
-            for (Plant p : plants) p.draw(g);
-            for (Zombie z : zombies) z.draw(g);
-            for (Projectile p : projectiles) p.draw(g);
+            for (Plant p : plants) p.render(g);
+            for (Zombie z : zombies) z.render(g);
+            for (Projectile p : projectiles) p.render(g);
 
             drawHud(g);
             drawOverlay(g);

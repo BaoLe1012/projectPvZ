@@ -10,6 +10,7 @@ public abstract class Zombie extends GameObject implements Damageable {
     protected int damage;
     protected int row;
 
+    protected Plant targetPlant;
     protected boolean isAttacking;
     protected double attackTimer;
     protected static final double ATTACK_INTERVAL= 1.0;
@@ -23,12 +24,13 @@ public abstract class Zombie extends GameObject implements Damageable {
     public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath) {
         super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT +15);
         this.row= row;
-        this.maxHealth = health;
+        this.maxHealth = maxHealth;
         this.health= maxHealth;
         this.baseSpeed = speed; 
         this.currentSpeed= speed;
         this.damage=damage;
 
+        this.targetPlant = null;
         this.isAttacking=false;
         this.attackTimer=0;
         this.isSlowed=false;
@@ -48,12 +50,19 @@ public abstract class Zombie extends GameObject implements Damageable {
             }
         }
         //if no blocking, countine to left
-        if(!isAttacking){
+        if( !isAttacking || targetPlant==null || targetPlant.isDestroyed() ){
+            this.isAttacking= false;
+            this.targetPlant = null;
             this.x -= currentSpeed*deltaTime;
         } else {
             //eating ( include freeze)
             double effectiveDelta = isSlowed ? deltaTime * 0.5 : deltaTime;
             attackTimer += effectiveDelta;
+
+            if(attackTimer >= ATTACK_INTERVAL){
+                attackTimer=0;
+                targetPlant.takeDamage(this.damage);
+            }
         }
     }
 
@@ -64,6 +73,18 @@ public abstract class Zombie extends GameObject implements Damageable {
             return this.damage;
         }
         return 0;
+    }
+
+    public void setTarget( Plant target){
+        if(target != null && !target.isDestroyed() ){
+            this.targetPlant = target;
+            this.isAttacking = true;
+        }
+        else {
+            this.targetPlant = null;
+            this.isAttacking= false;
+            this.attackTimer= 0;
+        }
     }
 
     //apply slow
@@ -102,6 +123,10 @@ public abstract class Zombie extends GameObject implements Damageable {
         return this.health <= 0 || !this.active;
     }
 
+    public boolean isActive(){
+        return !isDestroyed();
+    }
+
     @Override
     public int getHealth() {
         return this.health;
@@ -121,7 +146,7 @@ public abstract class Zombie extends GameObject implements Damageable {
         return isAttacking;
     }
 
-    public void isAttacking( boolean attacking){
+    public void setAttacking( boolean attacking){
         this.isAttacking= attacking;
         if(!attacking){
             this.attackTimer= 0;// reset frame eating when zombie done or walk
