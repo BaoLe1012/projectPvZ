@@ -1,8 +1,5 @@
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.awt.Color;
-import java.awt.Image;
 
 public abstract class Zombie extends GameObject implements Damageable {
     protected int health;
@@ -22,8 +19,10 @@ public abstract class Zombie extends GameObject implements Damageable {
     protected static final double SLOW_DURATION = 4.0;
 
     protected Image sprite;
+    protected Image walkSprite;
+    protected Image eatSprite;
 
-    public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath) {
+    public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String walkImagePath, String eatImagePath) {
         super(x, y, GameConstants.CELL_WIDTH, GameConstants.CELL_HEIGHT +15);
         this.row= row;
         this.maxHealth = maxHealth;
@@ -38,7 +37,12 @@ public abstract class Zombie extends GameObject implements Damageable {
         this.isSlowed=false;
         this.slowTimer=0;
 
-        this.sprite= ResourceManager.getInstance().getAnimatedImage(imagePath);
+        this.walkSprite = ResourceManager.getInstance().getAnimatedImage(walkImagePath);
+        this.eatSprite = ResourceManager.getInstance().getAnimatedImage(eatImagePath);
+     //   this.sprite= ResourceManager.getInstance().getAnimatedImage(imagePath);
+    }
+    public Zombie(double x, double y, int row, int maxHealth, double speed, int damage, String imagePath){
+        this(x, y, row, maxHealth, speed, damage, imagePath, imagePath);
     }
 
     @Override
@@ -78,14 +82,14 @@ public abstract class Zombie extends GameObject implements Damageable {
     }
 
     public void setTarget( Plant target){
-        if(target != null && !target.isDestroyed() ){
+        if(target != null && target.isActive() ){
             this.targetPlant = target;
             this.isAttacking = true;
         }
         else {
             this.targetPlant = null;
             this.isAttacking= false;
-            this.attackTimer= 0;
+           // this.attackTimer= 0;
         }
     }
 
@@ -98,12 +102,23 @@ public abstract class Zombie extends GameObject implements Damageable {
 
     @Override
     public void render(Graphics2D g2d) {
-        if (sprite != null) {
-            g2d.drawImage(sprite, (int)x, (int)y, width, height, null);
-        }
-        if(isSlowed){
-            g2d.setColor(new Color(0, 150,225, 80));
-            g2d.fillRect((int)x, (int)y, width, height);
+        Image currentSprite = (isAttacking && eatSprite != null) ? eatSprite : walkSprite;
+        if (currentSprite == null) return;
+
+        if (!isSlowed) {
+            g2d.drawImage(currentSprite, (int) x, (int) y, width, height, null);
+        } else {
+            java.awt.image.BufferedImage tinted = new java.awt.image.BufferedImage(
+                width, height, java.awt.image.BufferedImage.TYPE_INT_ARGB
+            );
+            Graphics2D tg = tinted.createGraphics();
+            tg.drawImage(currentSprite, 0, 0, width, height, null);
+            tg.setComposite(java.awt.AlphaComposite.SrcAtop);
+            tg.setColor(new java.awt.Color(0, 180, 255, 110));
+            tg.fillRect(0, 0, width, height);
+            tg.dispose();
+
+            g2d.drawImage(tinted, (int) x, (int) y, null);
         }
     }
 

@@ -62,17 +62,22 @@ public class CollisionManager {
     }
 
     private Plant findPlantInFront(Zombie z) {
-        Rectangle zBounds = z.getBounds();
         int row = z.getRow();
+        double zLeft = z.getX() + 15;
+        double zRight = z.getX() + z.getBounds().width - 15;
+
         for (int col = 0; col < LawnGrid.COLS; col++) {
             Plant plant = grid.getPlant(row, col);
-            if (plant != null && plant.isActive() && zBounds.intersects(plant.getBounds())) {
-                return plant;
+            if (plant != null && plant.isActive()) {
+                double pLeft = plant.getX();
+                double pRight = plant.getX() + plant.getBounds().width;
+                if (zLeft <= pRight && zRight >= pLeft) {
+                    return plant;
+                }
             }
         }
         return null;
     }
-
     private void handleLawnMowers(List<Zombie> zombies, List<LawnMower> lawnMowers){
         for(LawnMower mower : lawnMowers){
             if(!mower.isActive()) continue;

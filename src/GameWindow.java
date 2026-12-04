@@ -184,6 +184,8 @@ public class GameWindow extends JFrame {
             shooter.setGameWindow(this);
         } else if (plant instanceof Sunflower flower) {
             flower.setGameWindow(this);
+        } else if(plant instanceof CherryBomb bomb){
+            bomb.setGameWindow(this);
         }
         if (plant != null && grid.placePlant(plant, row, col)) {
             plants.add(plant);
@@ -394,4 +396,16 @@ public class GameWindow extends JFrame {
     public boolean hasZombieAhead(int row, double x) {
         return CollisionManager.hasZombieAhead(zombies, row,(int) x);
     }
+
+    public void explodeAt(int centerRow, double centerX) {
+    double blastRadiusX = GameConstants.CELL_WIDTH * 1.6;
+    for (Zombie z : zombies) {
+        if (z.isActive() && Math.abs(z.getRow() - centerRow) <= 1) {
+            double zombieCenterX = z.getX() + z.getBounds().width / 2.0;
+            if (Math.abs(zombieCenterX - centerX) <= blastRadiusX) {
+                z.takeDamage(1800);
+            }
+        }
+    }
+}
 }

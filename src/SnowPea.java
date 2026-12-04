@@ -12,7 +12,7 @@ public class SnowPea extends Peashooter {
     //constructor with custom health and cost
     protected SnowPea(double x, double y, int row, int col, int maxHealth, int cost) {
         super(x, y, row, col, maxHealth, cost);
-        this.sprite = ResourceManager.getInstance().getAnimatedImage("plants/snowpea.gif");
+        this.sprite = ResourceManager.getInstance().getAnimatedImage("plants/snow_pea.gif");
     }
 
     @Override
@@ -27,5 +27,9 @@ public class SnowPea extends Peashooter {
         g2d.drawImage(sprite, (int) x, (int) y, width, height, null);
     }
 }
+    @Override
+    protected Projectile createProjectile(double spawnX, double spawnY) {
+        return new FrozenPea(spawnX, spawnY, this.row);
+    }
     
 }
