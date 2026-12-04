@@ -100,28 +100,28 @@ public class SeedCard {
     public static SeedCard[] createDefaultCards() {
         return new SeedCard[] {
             new SeedCard("Peashooter",
-                GameConstant.PEASHOOTER_COST,
-                GameConstant.PEASHOOTER_COOLDOWN,
+                GameConstants.PEASHOOTER_COST,
+                GameConstants.PEASHOOTER_COOLDOWN,
                 15, 90),
 
             new SeedCard("Sunflower",
-                GameConstant.SUNFLOWER_COST,
-                GameConstant.SUNFLOWER_COOLDOWN,
+                GameConstants.SUNFLOWER_COST,
+                GameConstants.SUNFLOWER_COOLDOWN,
                 15, 180),
 
             new SeedCard("WallNut",
-                GameConstant.WALLNUT_COST,
-                GameConstant.WALLNUT_COOLDOWN,
+                GameConstants.WALLNUT_COST,
+                GameConstants.WALLNUT_COOLDOWN,
                 15, 270),
 
             new SeedCard("CherryBomb",
-                GameConstant.CHERRYBOMB_COST,
-                GameConstant.CHERRYBOMB_COOLDOWN,
+                GameConstants.CHERRYBOMB_COST,
+                GameConstants.CHERRYBOMB_COOLDOWN,
                 15, 360),
 
             new SeedCard("SnowPea",
-                GameConstant.SNOWPEA_COST,
-                GameConstant.SNOWPEA_COOLDOWN,
+                GameConstants.SNOWPEA_COST,
+                GameConstants.SNOWPEA_COOLDOWN,
                 15, 450)
         };
     }

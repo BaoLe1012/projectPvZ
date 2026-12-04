@@ -1,5 +1,6 @@
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 
 /**
  * Bãi cỏ 5 hàng x 9 cột. Quản lý việc quy đổi tọa độ pixel <-> ô
@@ -7,19 +8,24 @@ import java.awt.*;
  */
 public class LawnGrid {
 
-    public static final int ROWS = 5;
-    public static final int COLS = 9;
-    public static final int CELL_WIDTH = 80;
-    public static final int CELL_HEIGHT = 100;
+    public static final int ROWS = GameConstants.GRID_ROWS;
+    public static final int COLS = GameConstants.GRID_COLUMNS;
+    public static final int CELL_WIDTH = GameConstants.CELL_WIDTH;
+    public static final int CELL_HEIGHT = GameConstants.CELL_HEIGHT;
 
     /** Góc trên-trái của bãi cỏ trong cửa sổ. */
-    public static final int OFFSET_X = 100;
-    public static final int OFFSET_Y = 80;
+    public static final int OFFSET_X = GameConstants.GRID_OFFSET_X;
+    public static final int OFFSET_Y = GameConstants.GRID_OFFSET_Y;
 
     private static final Color GRASS_LIGHT = new Color(110, 190, 70);
     private static final Color GRASS_DARK = new Color(90, 170, 55);
 
     private final Plant[][] cells = new Plant[ROWS][COLS];
+    private final BufferedImage background;
+
+    public LawnGrid(){
+        this.background = ResourceManager.getInstance().getImage("ui/lawn_bg.png");
+    }
 
     // ---------- Quy đổi tọa độ ----------
 
@@ -91,7 +97,7 @@ public class LawnGrid {
     public void removeDeadPlants() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (cells[r][c] != null && !cells[r][c].isDestroyed()) {
+                if (cells[r][c] != null && !cells[r][c].isActive()) {
                     cells[r][c] = null;
                 }
             }
@@ -110,12 +116,16 @@ public class LawnGrid {
 
     /** Vẽ nền cỏ dạng bàn cờ và ô đang được trỏ chuột (nếu có). */
     public void draw(Graphics2D g, int hoverRow, int hoverCol) {
+        if(background != null){
+            g.drawImage( background, 0 ,0, GameConstants.SCREEN_WIDTH, GameConstants.SCREEN_HEIGHT,null);
+        } else{
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
                 g.setColor((r + c) % 2 == 0 ? GRASS_LIGHT : GRASS_DARK);
                 g.fillRect(cellX(c), cellY(r), CELL_WIDTH, CELL_HEIGHT);
             }
         }
+    }
 
         if (isInside(hoverRow, hoverCol)) {
             g.setColor(isOccupied(hoverRow, hoverCol)

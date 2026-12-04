@@ -17,8 +17,8 @@ public class MenuPanel extends JPanel {
                      Runnable exitGame) {
 
         setPreferredSize(new Dimension(
-            GameConstant.SCREEN_WIDTH,
-            GameConstant.SCREEN_HEIGHT
+            GameConstants.SCREEN_WIDTH,
+            GameConstants.SCREEN_HEIGHT
         ));
 
         setBackground(new Color(35, 65, 30));

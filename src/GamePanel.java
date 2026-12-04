@@ -21,7 +21,7 @@ public class GamePanel extends JPanel {
     private final List<GameObject> objects =
         new ArrayList<>();
 
-    private int sun = GameConstant.INITIAL_SUN;
+    private int sun = GameConstants.INITIAL_SUN;
     private int wave;
     private int totalWaves;
 
@@ -32,8 +32,8 @@ public class GamePanel extends JPanel {
 
     public GamePanel() {
         setPreferredSize(new Dimension(
-            GameConstant.SCREEN_WIDTH,
-            GameConstant.SCREEN_HEIGHT
+            GameConstants.SCREEN_WIDTH,
+            GameConstants.SCREEN_HEIGHT
         ));
 
         setBackground(new Color(80, 110, 50));
@@ -118,24 +118,24 @@ public class GamePanel extends JPanel {
 
     private void drawGrid(Graphics2D g) {
         for (int row = 0;
-             row < GameConstant.GRID_ROWS; row++) {
+             row < GameConstants.GRID_ROWS; row++) {
 
             for (int col = 0;
-                 col < GameConstant.GRID_COLUMNS; col++) {
+                 col < GameConstants.GRID_COLUMNS; col++) {
 
-                int x = GameConstant.GRID_OFFSET_X
-                    + col * GameConstant.CELL_WIDTH;
+                int x = GameConstants.GRID_OFFSET_X
+                    + col * GameConstants.CELL_WIDTH;
 
-                int y = GameConstant.GRID_OFFSET_Y
-                    + row * GameConstant.CELL_HEIGHT;
+                int y = GameConstants.GRID_OFFSET_Y
+                    + row * GameConstants.CELL_HEIGHT;
 
                 g.setColor((row + col) % 2 == 0
                     ? new Color(135, 185, 75)
                     : new Color(115, 165, 65));
 
                 g.fillRect(x, y,
-                    GameConstant.CELL_WIDTH,
-                    GameConstant.CELL_HEIGHT);
+                    GameConstants.CELL_WIDTH,
+                    GameConstants.CELL_HEIGHT);
             }
         }
     }

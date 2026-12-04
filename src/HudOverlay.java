@@ -20,14 +20,14 @@ public class HudOverlay {
 
         g.setColor(new Color(65, 45, 25));
         g.fillRoundRect(
-            GameConstant.SCREEN_WIDTH - 215,
+            GameConstants.SCREEN_WIDTH - 215,
             15, 200, 55, 15, 15
         );
 
         g.setColor(Color.WHITE);
         g.drawString(
             "Wave: " + wave + "/" + totalWaves,
-            GameConstant.SCREEN_WIDTH - 195,
+            GameConstants.SCREEN_WIDTH - 195,
             50
         );
 
