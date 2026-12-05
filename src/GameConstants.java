@@ -12,9 +12,9 @@ public class GameConstants {
     public static final int GRID_ROWS = 5;
     public static final int GRID_COLUMNS = 9;
     public static final int GRID_OFFSET_X = 240;
-    public static final int GRID_OFFSET_Y = 80;
+    public static final int GRID_OFFSET_Y = 160;
     public static final int CELL_WIDTH = 80;
-    public static final int CELL_HEIGHT = 100;
+    public static final int CELL_HEIGHT = 80;
 
     //initial player resources
     public static final int INITIAL_SUN = 150;
