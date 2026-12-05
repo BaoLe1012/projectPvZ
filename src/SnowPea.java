@@ -1,8 +1,6 @@
 import java.awt.Graphics2D;
 
 public class SnowPea extends Peashooter {
- //   private static final double SLOW_EFFECT_DURATION = 3.0; // Duration of the slow effect in seconds
-   // private static final double SLOW_EFFECT_MULTIPLIER = 0.5; // Multiplier for slowing down zombies
 
     //constructor default
     public SnowPea(double x, double y, int row, int col) {

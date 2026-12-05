@@ -293,29 +293,8 @@ public class GameWindow extends JFrame {
             }
 
             drawOverlay(g);
-
-            /* 
-            drawHud(g);
-            drawOverlay(g);
-            */
         }
 
-/*         private void drawHud(Graphics2D g) {
-            g.setColor(new Color(0, 0, 0, 150));
-            g.fillRoundRect(10, 10, 260, 50, 12, 12);
-            g.setColor(Color.YELLOW);
-            g.setFont(new Font("SansSerif", Font.BOLD, 20));
-            g.drawString("☀ " + sun, 25, 43);
-
-            g.setColor(Color.WHITE);
-            g.setFont(new Font("SansSerif", Font.PLAIN, 16));
-            String wave = "Wave " + waveManager.getCurrentWaveNumber() + "/" + waveManager.getTotalWaves();
-            if (waveManager.getState() == WaveManager.State.WAITING) {
-                wave += String.format(" (%.0fs)", waveManager.getTimeUntilNextWave());
-            }
-            g.drawString(wave, 120, 41);
-        }
-*/
         private void drawOverlay(Graphics2D g) {
             String msg = switch (state) {
                 case PAUSED -> "PAUSED - Press P to countinue";

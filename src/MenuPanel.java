@@ -73,28 +73,7 @@ public class MenuPanel extends JPanel {
             g.drawImage(background, 0 ,0, getWidth(), getHeight(), null );
         }
     }
-
-   /* 
-    private JButton createButton(String text, Runnable action) {
-        JButton button = new JButton(text);
-
-        button.setFont(new Font("Arial", Font.BOLD, 20));
-        button.setMaximumSize(new Dimension(260, 55));
-        button.setPreferredSize(new Dimension(260, 55));
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setFocusPainted(false);
-
-        button.setEnabled(action != null);
-
-        button.addActionListener(e -> {
-            if (action != null) {
-                action.run();
-            }
-        });
-
-        return button;
-    }
-    */    
+    
     private JButton createButton(String text, Color baseColor, Color hoverColor, Runnable action) {
         PvZButton button = new PvZButton(text, baseColor, hoverColor);
 

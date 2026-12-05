@@ -100,7 +100,6 @@ public class SeedCard {
 
         String costStr = String.valueOf(cost);
         g.setColor(new Color(255,255, 255, 150));
-        //g.drawString(String.valueOf(cost), x + 40, y + 52);
         g.drawString(costStr, x+36, y+55);
 
         if(remainingCooldown >0 && cooldown >0){
@@ -142,28 +141,7 @@ public class SeedCard {
 
         g.dispose();
     }
-    /* 
-        if (!isAvailable(sun)) {
-            g.setColor(new Color(0, 0, 0, 100));
-            g.fillRoundRect(x, y, w, h, 12, 12);
-        }
 
-        if (remainingCooldown > 0) {
-            g.setColor(Color.WHITE);
-            g.drawString(
-                (int) Math.ceil(remainingCooldown) + "s",
-                x + w - 35, y + 52
-            );
-        }
-
-        g.setColor(selected
-            ? Color.YELLOW
-            : new Color(90, 75, 45));
-
-        g.drawRoundRect(x, y, w, h, 12, 12);
-        g.dispose();
-    }
-*/
     public static SeedCard[] createDefaultCards() {
         return new SeedCard[] {
             new SeedCard("PEASHOOTER",

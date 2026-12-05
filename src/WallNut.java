@@ -7,7 +7,7 @@ public class WallNut extends Plant {
     // Constructor
     public WallNut(double x, double y, int row, int col) {
         super(x, y, row, col, GameConstants.WALLNUT_HP, GameConstants.WALLNUT_COST);
-        this.sprite = ResourceManager.getInstance().getImage("plants/wallnut.gif");
+        this.sprite = ResourceManager.getInstance().getAnimatedImage("plants/wallnut.gif");
     }
 
     @Override
