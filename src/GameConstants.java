@@ -52,7 +52,7 @@ public class GameConstants {
 
     //speed of bullets and zombies
     public static final double PROJECTILE_SPEED = 300.0; // pixels per second
-    public static final double ZOMBIE_BASE_SPEED = 75.0; // pixels per second
+    public static final double ZOMBIE_BASE_SPEED = 25.0; // pixels per second
     public static final double LAWNMOWER_SPEED = 500.0; // pixels per second
     
 }
