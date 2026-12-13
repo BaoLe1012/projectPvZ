@@ -78,6 +78,7 @@ public class GameWindow extends JFrame {
 
     public void start() {
         setVisible(true);
+        panel.requestFocusInWindow();
         lastTime = System.nanoTime();
         loop.start();
     }
@@ -138,8 +139,20 @@ public class GameWindow extends JFrame {
         pendingProjectiles.clear();
         grid.clear();
         waveManager.reset();
+        suns.clear();
+
+        initLawnMowers();
+        if (selectedCard != null) {
+            selectedCard.setSelected(false);
+            selectedCard = null;
+        }
+        
+        waveManager.reset();
         sun = 150;
+        skySunTimer = 4.0;
         state = GameState.PLAYING;
+        panel.requestFocusInWindow();
+
     }
 
     private void initLawnMowers() {
@@ -253,6 +266,7 @@ public class GameWindow extends JFrame {
             addMouseListener(mouse);
             addMouseMotionListener(mouse);
 
+            /* 
             addKeyListener(new KeyAdapter() {
                 @Override
                 public void keyPressed(KeyEvent e) {
@@ -270,7 +284,39 @@ public class GameWindow extends JFrame {
                         default -> { }
                     }
                 }
+            }); */
+ 
+            InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+            ActionMap am = getActionMap();
+
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_R, 0), "restartGame");
+            am.put("restartGame", new AbstractAction() {
+                @Override
+                public void actionPerformed(java.awt.event.ActionEvent e) {
+                    if (state == GameState.WON || state == GameState.LOST) {
+                        restart();
+                    }
+                }
             });
+
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_P, 0), "togglePause");
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "togglePause");
+            am.put("togglePause", new AbstractAction() {
+                @Override
+                public void actionPerformed(java.awt.event.ActionEvent e) {
+                    if (state == GameState.PLAYING) state = GameState.PAUSED;
+                    else if (state == GameState.PAUSED) state = GameState.PLAYING;
+                }
+            });
+
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_S, 0), "saveGame");
+            am.put("saveGame", new AbstractAction() {
+                @Override
+                public void actionPerformed(java.awt.event.ActionEvent e) {
+                    if (state == GameState.PLAYING) saveGame();
+                }
+            });
+
         }
 
         @Override

@@ -38,9 +38,13 @@ public class GamePanel extends JPanel {
 
         setBackground(new Color(80, 110, 50));
 
+        setFocusable(true);
+        requestFocusInWindow();
+
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                requestFocusInWindow();
                 handleClick(e.getX(), e.getY());
             }
         });
