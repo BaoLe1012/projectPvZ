@@ -1,7 +1,7 @@
-public class GameConstant {
+public class GameConstants {
 
     //Screen dimensions
-    public static final int SCREEN_WIDTH = 1024;
+    public static final int SCREEN_WIDTH = 900;
     public static final int SCREEN_HEIGHT = 600;
 
     //Game frame rate
@@ -12,9 +12,9 @@ public class GameConstant {
     public static final int GRID_ROWS = 5;
     public static final int GRID_COLUMNS = 9;
     public static final int GRID_OFFSET_X = 240;
-    public static final int GRID_OFFSET_Y = 90;
-    public static final int CELL_WIDTH = 82;
-    public static final int CELL_HEIGHT = 96;
+    public static final int GRID_OFFSET_Y = 160;
+    public static final int CELL_WIDTH = 80;
+    public static final int CELL_HEIGHT = 80;
 
     //initial player resources
     public static final int INITIAL_SUN = 150;
@@ -52,7 +52,7 @@ public class GameConstant {
 
     //speed of bullets and zombies
     public static final double PROJECTILE_SPEED = 300.0; // pixels per second
-    public static final double ZOMBIE_BASE_SPEED = 100.0; // pixels per second
+    public static final double ZOMBIE_BASE_SPEED = 25.0; // pixels per second
     public static final double LAWNMOWER_SPEED = 500.0; // pixels per second
     
 }
